@@ -127,9 +127,10 @@ class Config:
     }
 
     # remote 模式下使用外部问答模型服务
-    llm_api_url = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
-    llm_api_key = "REMOVED_SEE_DASHSCOPE_API_KEY_ENV"
-    llm_model = "qwen3.5-flash"
+    llm_api_url = os.environ.get("LLM_API_URL") or "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+    # API key 从环境变量读取，不要写进代码
+    llm_api_key = os.environ.get("DASHSCOPE_API_KEY", "")
+    llm_model = os.environ.get("LLM_MODEL") or "qwen3.5-flash"
     # 远程问答调用稳健性配置
     llm_request_timeout = 90
     llm_request_retries = 2

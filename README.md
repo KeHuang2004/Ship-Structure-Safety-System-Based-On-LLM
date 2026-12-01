@@ -63,10 +63,20 @@ The full REST API list and the database schema are in [`backend/README.md`](back
 
 ### 1. Configure
 
-Edit `backend/config.py` before you start anything:
+In `backend/config.py`, set `model_path` under `EMBEDDING_SERVE`, `RERANK_SERVE` and `CHAT_SERVE` to your local model folders.
 
-- Set `model_path` under `EMBEDDING_SERVE`, `RERANK_SERVE` and `CHAT_SERVE` to your local model folders.
-- Set the remote LLM endpoint `llm_api_url` and its API key. Don't commit real keys.
+The remote LLM is configured with environment variables. Keys are never stored in the code:
+
+| Variable | Required | Default |
+| --- | --- | --- |
+| `DASHSCOPE_API_KEY` | yes | — |
+| `LLM_API_URL` | no | DashScope OpenAI-compatible chat endpoint |
+| `LLM_MODEL` | no | `qwen3.5-flash` |
+
+```bash
+export DASHSCOPE_API_KEY="sk-..."          # macOS / Linux
+$env:DASHSCOPE_API_KEY = "sk-..."          # Windows PowerShell
+```
 
 ### 2. Start the model servers (GPU with vLLM)
 
