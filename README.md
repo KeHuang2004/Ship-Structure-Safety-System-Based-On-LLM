@@ -1,7 +1,5 @@
 # Ship Structure Safety System Based on LLM
 
-**English** · [简体中文](README.zh.md)
-
 A retrieval-augmented (RAG) knowledge base and Q&A system for ship structural safety. Engineers upload rules, reports and manuals, and the system splits, embeds and indexes them. Then they can chat with an LLM that answers from the retrieved passages.
 
 ## Features

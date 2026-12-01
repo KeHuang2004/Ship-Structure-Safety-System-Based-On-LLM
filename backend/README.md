@@ -1,11 +1,10 @@
+# Knowledge Base Backend: API and Database Schema
 
-# 知识库后端 API 与数据库结构
+This document lists the REST API provided by the knowledge base backend and the database table definitions.
 
-本文档记录当前知识库后端提供的 API 列表，以及数据库表结构定义。
+## API endpoints (`/api/v1`)
 
-## API 列表（/api/v1）
-
-### 知识库
+### Knowledge bases
 - GET /knowledge-bases
 - GET /knowledge-bases/<kb_id>
 - POST /knowledge-bases
@@ -13,7 +12,7 @@
 - DELETE /knowledge-bases/<kb_id>
 - POST /knowledge-bases/<kb_id>/retrieve
 
-### 文件
+### Files
 - GET /files
 - GET /files/<file_id>
 - PUT /files/<file_id>
@@ -22,7 +21,7 @@
 - GET /files/<file_id>/download
 - POST /files/<kb_id>/process
 
-### 文本块（Chunks）
+### Chunks
 - POST /chunks/retrieve/<kb_id>
 - GET /chunks
 - POST /chunks
@@ -32,24 +31,24 @@
 - PUT /chunks/<chunk_id>
 - DELETE /chunks/<chunk_id>
 
-### 聊天
+### Chat
 - GET /chat
 - POST /chat
 - GET /chat/<session_id>
 - PUT /chat/<session_id>
 - DELETE /chat/<session_id>
 
-### 问答对（QApairs）
+### Q&A pairs
 - GET /qapairs
 - POST /qapairs
 - GET /qapairs/<qa_id>
 - PUT /qapairs/<qa_id>
 - DELETE /qapairs/<qa_id>
 
-### 文本生成
+### Text generation
 - POST /generate
 
-## 数据库表结构
+## Database schema
 
 ### knowledge_bases
 - id INTEGER PRIMARY KEY AUTOINCREMENT
@@ -94,7 +93,7 @@
 - question TEXT NOT NULL
 - answer TEXT NOT NULL
 
-### 索引
+### Indexes
 - idx_files_kb_id ON files(knowledge_base_id)
 - idx_files_path ON files(file_path)
 - idx_chunks_file_id ON chunks(file_id)
